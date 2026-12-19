@@ -13,7 +13,7 @@ jobs:
   linux:
     name: Linux (python=${{ matrix.pyver }} cc=${{ matrix.cc }} sanitize=${{ 
       matrix.sanitize }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest is now 26.04 (gcc 15, no wayland-protocols)
     env:
       CC: ${{ matrix.cc }}
       KITTY_SANITIZE: ${{ matrix.sanitize }}
@@ -69,7 +69,7 @@ jobs:
 
   linux-package:
     name: Linux package
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest is now 26.04 (gcc 15, no wayland-protocols)
     env:
       CFLAGS: -funsigned-char
     steps:
@@ -146,7 +146,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-24.04, macos-latest]  # ubuntu-latest is now 26.04
     env:
       KITTY_BUNDLE: 1
     steps:
@@ -207,7 +207,7 @@ jobs:
 
   linux-dev:
     name: Test ./dev.sh and benchmark
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest is now 26.04 (gcc 15, no wayland-protocols)
     steps:
     - name: Checkout source code
       uses: actions/checkout@v3
